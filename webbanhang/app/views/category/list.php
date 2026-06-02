@@ -3,7 +3,10 @@
 <h1>Danh sách danh mục</h1>
 <ul class="list-group">
     <?php foreach ($categories as $category): ?>
-        <li class="list-group-item"><h2><?php echo htmlspecialchars($category->name, ENT_QUOTES, 'UTF-8'); ?></h2><p><?php echo htmlspecialchars($category->description, ENT_QUOTES, 'UTF-8'); ?></p></li>
+        <li class="list-group-item">
+            <h2><?php echo htmlspecialchars($category->name, ENT_QUOTES, 'UTF-8'); ?></h2>
+            <p><?php echo htmlspecialchars($category->description, ENT_QUOTES, 'UTF-8'); ?></p>
+        </li>
     <?php endforeach; ?>
 </ul>
 

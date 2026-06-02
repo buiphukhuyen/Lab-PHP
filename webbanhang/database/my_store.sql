@@ -17,8 +17,13 @@ CREATE TABLE IF NOT EXISTS product (
     FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
 );
 
+INSERT INTO category (name, description) VALUES
+('Điện thoại', 'Danh mục các loại điện thoại'),
+('Laptop', 'Danh muc cac loai laptop'),
+('Máy tính bảng', 'Danh mục các loại máy tính bảng'),
+('Phụ kiện', 'Danh mục phụ kiện điện tử'),
+('Thiết bị âm thanh', 'Danh mục loa, tai nghe, micro');
 
--- Tạo bảng orders (Bài 3)
 CREATE TABLE IF NOT EXISTS orders (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -27,7 +32,6 @@ CREATE TABLE IF NOT EXISTS orders (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tạo bảng order_details (Bài 3)
 CREATE TABLE IF NOT EXISTS order_details (
     id INT AUTO_INCREMENT PRIMARY KEY,
     order_id INT NOT NULL,
@@ -37,9 +41,10 @@ CREATE TABLE IF NOT EXISTS order_details (
     FOREIGN KEY (order_id) REFERENCES orders(id)
 );
 
-INSERT INTO category (name, description) VALUES
-('Điện thoại', 'Danh mục các loại điện thoại'),
-('Laptop', 'Danh mục các loại laptop'),
-('Máy tính bảng', 'Danh mục các loại máy tính bảng'),
-('Phụ kiện', 'Danh mục phụ kiện điện tử'),
-('Thiết bị âm thanh', 'Danh mục loa, tai nghe, micro');
+CREATE TABLE IF NOT EXISTS account (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    fullname VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'user') DEFAULT 'user'
+);

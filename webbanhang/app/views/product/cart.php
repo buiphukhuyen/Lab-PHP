@@ -7,7 +7,9 @@
         <?php foreach ($cart as $id => $item): ?>
             <li class="list-group-item">
                 <h2><?php echo htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8'); ?></h2>
-                <?php if ($item['image']): ?><img src="/webbanhang/<?php echo $item['image']; ?>" alt="Product Image" style="max-width: 100px;"><?php endif; ?>
+                <?php if ($item['image']): ?>
+                    <img src="/webbanhang/<?php echo $item['image']; ?>" alt="Product Image" style="max-width: 100px;">
+                <?php endif; ?>
                 <p>Giá: <?php echo htmlspecialchars($item['price'], ENT_QUOTES, 'UTF-8'); ?> VND</p>
                 <p>Số lượng: <?php echo htmlspecialchars($item['quantity'], ENT_QUOTES, 'UTF-8'); ?></p>
             </li>
